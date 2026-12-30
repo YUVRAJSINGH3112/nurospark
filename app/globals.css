@@ -1,0 +1,104 @@
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+@font-face{font-family:DM Sans;src:url("../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:Instrument Serif;src:url("../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Instrument Serif;src:url("../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{--ink:#231a41;--plum:#281947;--violet:#7043cd;--paper:#fcfaf8;--lavender:#f0ebfc;--muted:#5b556d;--line:#ded8e7;--serif:"Instrument Serif","Times New Roman",serif;--sans:"DM Sans",Arial,sans-serif}
+:root,body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--sans);font-size:16px;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+::selection{background:#d7c8fb;color:#241641}
+body:has(dialog[open]){overflow:hidden}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,a,summary{cursor:pointer}
+button:disabled{cursor:wait}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #9874ef;outline-offset:4px}
+[hidden]{display:none!important}
+#content{outline:0}
+.page-enter{animation:page-in .36s ease}
+@keyframes page-in{from{opacity:.1}to{opacity:1}}
+.skip-link{position:fixed;left:16px;top:-150px;background:#fff;z-index:90;padding:10px 16px;border-radius:10px}
+.skip-link:focus{top:16px}
+.ns-bound{margin-inline:auto;width:86%;max-width:1400px}
+.ns-header{position:fixed;z-index:30;top:0;left:0;right:0;transition:background .3s,border .3s,box-shadow .3s}
+.ns-header.raised{background:#fbf9fff0;backdrop-filter:blur(18px);box-shadow:0 1px 0 #2a155712}
+.nav-wrap,.nav-main,.nav-entry>button,.nav-actions,.brand,.nav-contact,.ns-button,.foot-base,.foot-links a,.form-success{display:flex;align-items:center}
+.nav-wrap{width:89%;max-width:1500px;height:clamp(86px,7.25vw,112px);margin:auto;justify-content:space-between;transition:height .4s}
+.raised .nav-wrap{height:75px}
+.brand{display:inline-flex;gap:10px;font-size:clamp(25px,1.92vw,32px);font-weight:700;letter-spacing:-.06em;white-space:nowrap;line-height:1}
+.brand svg{width:1.55em;height:1.55em;color:var(--violet)}
+.brand span span{color:var(--violet)}
+.nav-main{gap:clamp(22px,2.75vw,54px);font-size:15px;font-weight:500;letter-spacing:-.025em}
+.nav-entry{position:relative}
+.nav-entry>button,.nav-entry>a{display:flex;gap:5px;align-items:center;transition:color .25s;padding:13px 0}
+.nav-entry.active,.nav-entry>button:hover,.nav-entry>a:hover,.nav-entry>button[aria-expanded=true]{color:var(--violet)}
+.nav-entry.active:after{content:"";position:absolute;bottom:3px;left:calc(50% - 2px);width:5px;height:5px;background:currentColor;border-radius:50%}
+.nav-entry>button svg{transition:transform .25s}
+.nav-entry>[aria-expanded=true] svg{transform:rotate(180deg)}
+.nav-select{position:absolute;top:100%;left:-22px;background:#fffdff;box-shadow:0 14px 50px #3f17751a;border:1px solid #3f177513;padding:9px;border-radius:19px;animation:drop .24s ease-out;color:var(--ink);min-width:240px;width:max-content}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+.nav-select a{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:15px;padding:12px;border-radius:12px}
+.nav-select a:hover,.nav-select a:focus-visible{background:var(--lavender);color:var(--violet)}
+.nav-contact,.ns-button{display:inline-flex;justify-content:center;line-height:1;font-size:15px;letter-spacing:-.02em;gap:14px;border-radius:50px;white-space:nowrap;font-weight:550;transition:transform .3s,background .3s,color .3s,border-color .3s,box-shadow .3s,translate .25s}
+.nav-contact{padding:0 21px 0 24px;height:46px;color:#fff;background:var(--ink);gap:17px}
+.nav-contact:hover{background:var(--violet)}
+.nav-contact svg,.ns-button svg:last-child{transition:transform .3s}
+.nav-contact:hover svg,.ns-button:hover svg:last-child{transform:translateX(3px)}
+.ns-button{padding:0 27px;height:56px;font-size:16px}
+.ns-button.filled{background:var(--violet);color:white;box-shadow:0 7px 24px #643ec52b}
+.ns-button.filled:hover{background:#5427ad;box-shadow:0 9px 32px #653ec541}
+.ns-button.outline:not(:focus-visible){outline:none}.ns-button.outline{border:1px solid #39265f55;background:#fff2;color:var(--ink)}
+.ns-button.outline:hover{background:white;border-color:var(--violet);color:var(--violet)}
+.menu-toggle,.nav-small-contact{display:none}
+.kicker{display:flex;align-items:center;gap:12px;font:650 12px/1.4 var(--sans);letter-spacing:.155em;text-transform:uppercase;color:#6941b7}
+.lead-dialog{position:fixed;inset:0;margin:auto;width:min(92%,500px);max-height:91dvh;border:0;padding:0;background:var(--paper);color:var(--ink);border-radius:30px;overscroll-behavior:contain;text-align:left}
+.lead-dialog::backdrop{background:#1f143878;backdrop-filter:blur(9px)}
+.lead-dialog[open]{animation:drop .25s ease}
+.lead-wrap{padding:clamp(24px,4vw,40px);white-space:normal}
+.close-dialog{position:absolute;right:20px;top:20px;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
+.lead-wrap h2{font:400 48px/1 var(--serif);letter-spacing:-.025em;margin:14px 0}
+.lead-wrap p{font:400 15px/1.5 var(--sans);color:var(--muted);margin-bottom:20px;max-width:95%}
+.lead-form{display:grid;gap:14px;text-align:left;color:var(--ink)}
+.lead-form label{display:grid;gap:6px;font:550 14px/1.5 var(--sans);letter-spacing:-.01em}
+.lead-form :is(input,textarea,select){width:100%;border:1px solid #d9d1e8;border-radius:12px;background:#fff;padding:12px 14px;font:400 16px/1.4 var(--sans);color:var(--ink)}
+.lead-form small{font:400 12px/1.45 var(--sans);color:var(--muted)}
+.lead-form small a{text-decoration:underline}
+.form-success{gap:12px;background:#e0f5ef;color:#145648;border-radius:14px;padding:20px;font:500 16px/1.45 var(--sans)}
+.form-error{color:#982451;font-size:14px}
+.ns-footer{position:relative;z-index:3;background:#22183b;color:#f7f1ff;padding:80px 0 30px}
+.ns-footer .brand :is(svg,span span){color:#bc9dff}
+.foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;margin-bottom:64px}
+.foot-top p,.foot-links a,.foot-base{font-size:15px;letter-spacing:-.01em;color:#d8cee9}
+.foot-top p{margin-top:12px}
+.foot-links a{gap:6px;width:fit-content;margin-top:10px}
+.foot-links strong{display:block;font-weight:550;margin-bottom:18px}
+.ns-footer a:hover{color:#fff}
+.foot-base{border-top:1px solid #ffffff30;padding-top:26px;gap:24px;flex-wrap:wrap;font-size:13px}
+.foot-base span{margin-right:auto}
+@media(max-width:1000px){
+.nav-main{display:none}
+.nav-main.expanded{position:absolute;left:0;right:0;display:grid;gap:0;background:#fbf9ff;top:100%;padding:12px 6% 30px;max-height:calc(100dvh - 76px);overflow:auto;box-shadow:0 25px 36px #33206414;animation:drop .2s}
+.nav-entry{border-bottom:1px solid var(--line)}
+.nav-entry>button,.nav-entry>a,.nav-small-contact{display:flex;width:100%;justify-content:space-between;font-size:20px;padding:16px 0}
+.nav-entry.active:after{display:none}
+.nav-select{position:static;box-shadow:none;background:#efeaf8;width:100%;margin-bottom:12px}
+.nav-actions{gap:16px}
+.menu-toggle{display:grid;place-items:center;width:38px;height:44px}
+.nav-wrap,.raised .nav-wrap{height:76px}
+.foot-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+.nav-wrap,.raised .nav-wrap{height:70px;width:90%}
+.brand{font-size:22px;gap:7px}
+.nav-actions{gap:9px}
+.nav-contact{height:37px;padding:0 14px;font-size:13px;gap:7px}
+.nav-contact svg{width:15px}
+.ns-button{padding:0 21px;height:51px;font-size:15px;gap:10px}
+.ns-footer{padding:50px 0 28px}
+.foot-top{gap:28px 18px;margin-bottom:40px}
+.foot-top>div:first-child,.foot-top>div:last-child{grid-column:1/-1}
+.foot-base{gap:12px}
+.foot-base span{width:100%}
+}
+@media(max-width:375px){.nav-contact svg{display:none}.brand{font-size:20px}.nav-actions{gap:4px}.ns-button{font-size:14px;padding:0 16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

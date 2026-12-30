@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <main className="ns-bound" style={{paddingBlock:"24vh"}}><h1 style={{font:"4rem var(--serif)"}}>Page not found</h1><Link href="/courses" className="ns-button filled">Explore courses</Link></main>}
